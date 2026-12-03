@@ -1,0 +1,27 @@
+SI-UD03-PR01 | Gestión de archivos y directorios
+Nombre y apellidos: Ekaitz Martin Cubillo
+Grupo: 2º DAW
+Fecha: 03/12/2026
+Ruta PR01: /root/SI-UD03-PR01.a5wVcX
+E1 | Rutas: comandos, salida pwd y funciones de /etc y /dev.
+
+root@ubuntu:~/SI-UD03-PR01.a5wVcX$ cd entrada/sub
+root@ubuntu:~/SI-UD03-PR01.a5wVcX/entrada/sub$ cd ../..
+root@ubuntu:~/SI-UD03-PR01.a5wVcX$ cd /etc
+root@ubuntu:/etc$ pwd
+/etc
+root@ubuntu:/etc$ cd "$PR01"
+root@ubuntu:~/SI-UD03-PR01.a5wVcX$
+E2 | Listados: comandos utilizados, salida de dos listados y explicación de ocultos, tamaño y fechas.
+
+E3 | Enlaces: predicción ANTES de borrar; ls -li antes/después; salida de cat; conclusión.
+
+E4 | Organización: comandos, listado recursivo empresa; explica copia vs movimiento; predicción y resultados de mv -u.
+
+E5 | Limpieza: patrón previo, comandos, listado temporal final; explica * y ?.
+
+E6 | Incidencia: diagnóstico, comandos, salida de cat después; explica ruta relativa del enlace.
+
+E7 | Reto: comandos, ls -lR empresa/entrega y cat empresa/entrega/estado; explicación de por qué no duplicaste estado.
+
+E8 | Autoevaluación: qué he aprendido, qué no he terminado, ayudas utilizadas, dificultad encontrada y resultado de autocomprobación (si la ejecutaste).

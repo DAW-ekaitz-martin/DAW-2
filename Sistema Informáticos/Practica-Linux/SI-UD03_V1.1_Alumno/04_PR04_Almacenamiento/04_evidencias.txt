@@ -1,0 +1,14 @@
+SI-UD03-PR04 V0.2 | Nombre: | Grupo: | Fecha:
+Ruta del laboratorio:
+E1: inventario (comandos, salidas, diferencias de conceptos y herramientas ausentes):
+E2: tamaño de imagen y explicación:
+E3: tabla GPT, sectores, tamaño, MBR y explicación:
+E4: loop asignado y partición, comprobación de origen:
+E5: formato y etiqueta, diferencia respecto al particionado:
+E6: montaje rw, contenido y comprobación:
+E7: predicción, resultado ro, error, diagnóstico:
+E8: desmontaje, chequeo, código, interpretación y liberación:
+E9: fstab, hipótesis, actuación segura, RAID/SSD:
+Autocomprobación final (pegar salida):
+Operaciones alternativas (motivo, comando previsto, interpretación; identificar SIMULADO):
+Ayudas consultadas (sin penalización):

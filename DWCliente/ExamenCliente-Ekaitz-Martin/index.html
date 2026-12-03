@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <h1>Estación de impresión 3D</h1>
+        <form id="formPedido" novalidate>
+            <label>Código <input id="codigo" name="codigo" required></label>
+            <label>Correo <input id="correo" name="correo" type="email" required></label>
+            <label>Repetir correo <input id="correo2" name="correo2" type="email" required></label>
+
+            <label>Material 
+            <select id="material" name="material" required>
+            <option value="">Elige</option><option value="pla">PLA</option>
+            <option value="petg">PETG</option><option value="resina">Resina</option>
+            </select>
+            </label>
+
+            <label>Gramos <input id="gramos" name="gramos" type="number" required></label>
+            
+            <label>Calidad 
+            <select id="calidad" name="calidad" required>
+                <option value="">Elige</option><option value="normal">Normal</option>
+                <option value="alta">Alta</option>
+                </select>
+            </label>
+            <fieldset><legend>Acabados</legend>
+                <label><input type="checkbox" id="lijado" name="acabados" value="lijado">Lijado</label>
+                <label><input type="checkbox" id="pintado" name="acabados" value="pintado">Pintado</label>
+            </fieldset>
+            <label>Entrega <select id="entrega" name="entrega">
+                <option value="recogida">Recogida en tienda</option>
+                <option value="envio">Envío a domicilio</option>
+                </select>
+            </label>
+            <label>Dirección <input id="direccion" name="direccion" disabled></label>
+
+            <p id="previa" role="status">Precio estimado: —</p>
+            <button type="submit">Guardar pedido</button>
+            <button type="reset">Vaciar</button>
+        </form>
+        <p id="mensaje" role="status"></p>
+        <p id="resumen"></p>
+        <ul id="pedidos"></ul>
+
+</body>
+</html>

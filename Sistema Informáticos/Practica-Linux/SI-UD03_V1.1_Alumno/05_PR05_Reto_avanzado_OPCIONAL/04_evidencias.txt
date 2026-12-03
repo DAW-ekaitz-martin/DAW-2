@@ -1,0 +1,9 @@
+SI-UD03-PR05 V0.1 | Nombre: | Grupo: | Fecha:
+Ruta PR05:
+1. Diagnóstico: comandos, estado inicial, i-nodos, hipótesis, reparación, verificación:
+2. Incidencias: comandos, contenido de errores.txt, servidores.txt, prioridad.txt y contador; explicación del falso positivo y criterio de orden:
+3. Documentos: comandos, contenido de documentos.txt, listado de rescate y explicación de criterios; verificación de copias:
+4. Almacenamiento: comandos y salidas (particiones, loop, etiqueta, montaje rw, comparación, ro, error esperado, cinco fases, liberación). Pegar informes/particiones.txt e informes/almacenamiento.txt. Indicar REAL o CONTINGENCIA y motivo:
+5. Decisión final: ¿se puede entregar el servicio? ¿Qué riesgos quedan? ¿Por qué RAID no es backup?:
+Autocomprobación (pegar salida):
+Ayudas consultadas (sin penalización):

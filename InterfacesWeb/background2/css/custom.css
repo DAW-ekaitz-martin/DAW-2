@@ -1,0 +1,55 @@
+* {
+    box-sizing: border-box;
+    margin:0px;
+    padding:0px;
+}
+.container1 {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(134deg, hsl(283deg 38.9423% 73.0769%) 15.28%, hsl(203deg 56.0179% 75.3974%) 33.46%, hsl(108deg 39.8552% 73.6979%) 54.49%, hsl(64deg 85.0962% 67.7885%) 74.38%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.div1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.container2 {
+    width: 100vw;
+    height: 100vh;
+    background: url('../img/img-oscura.jpg');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-attachment: fixed;
+}
+.div2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+}
+
+.container3 {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../img/guggen.jpg');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.div3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+}

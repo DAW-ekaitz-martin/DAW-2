@@ -1,0 +1,49 @@
+SI-UD03-PR02 V0.1
+Nombre: 
+Grupo: 
+Fecha: 
+Ruta PR02: 
+
+E1 — Visualización
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E2 — Contadores y concatenación
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E3 — Ordenación
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E4 — Extracción
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E5 — Filtrado
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E6 — Flujos y diagnóstico
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+
+E7 — Reto integrador
+Comandos:
+Resultados (fragmentos representativos):
+Explicación / hipótesis y comprobación:
+
+Autocomprobación (pegar salida):
+Ayudas utilizadas / dificultades:

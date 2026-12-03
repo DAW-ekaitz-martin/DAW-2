@@ -1,0 +1,12 @@
+* {
+    box-sizing: border-box;
+    margin:0px;
+    padding:0px;
+}
+.caja {
+    height: 200px;
+    width: 200px;
+    background-color: bisque;
+    box-shadow: 20px -20px 0px 0px black;
+    margin: 320px auto;
+}

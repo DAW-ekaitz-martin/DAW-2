@@ -1,0 +1,57 @@
+* {
+    box-sizing: border-box;
+    margin:0px;
+    padding:0px;
+}
+.header {
+    width: 100vw;
+    height: 50vh;
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(../img/lisboa.jpg);
+    background-repeat: no-repeat;
+    background-size:cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    
+}
+.header h1 {
+    text-shadow: -5px 5px 5px black;
+}
+.header p {
+    text-shadow: -5px 5px 5px black;
+}
+.card {
+    margin: auto;
+    margin-top: -100px;
+    height: 350px;
+    width:300px;
+    border-radius: 5%;
+    box-shadow: 0px 0px 15px black;
+}
+img {
+   height: 200px;
+   width: 100%;
+   border-top-left-radius: 5%;
+   border-top-right-radius: 5%;
+}
+.card-body {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+a {
+    margin-top: 10px;
+    background-color:darkgoldenrod;
+    color: white;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 15px;
+}
+.card:hover {
+    box-shadow: 0px 0px 25px black;
+}

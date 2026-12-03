@@ -1,0 +1,59 @@
+* {
+    box-sizing: border-box;
+    margin:0px;
+    padding:0px;
+}
+
+.menu a:hover {
+    color: red;
+}
+.menu a:visited {
+    color: purple;
+}
+
+/*Primer ingrediente en negrita*/
+.ingredientes li:first-child {
+    font-weight: bold;
+}
+.ingredientes li:last-child {
+    color: green;
+}
+li:first-child {
+    font-size:20px;
+}
+/*Pon el cuarto ingrediente en color orange*/
+.ingredientes li:nth-child(4) {
+    color: orange;
+}
+/*Haz que los ingredientes en posición impar tengan fondo #eee (efecto cebra)*/
+.ingredientes li:nth-child(odd) {
+    background-color: #eee;
+}
+/*Haz que los pasos en posición par tengan fondo #ffe5e5*/
+.pasos li:nth-child(even) {
+    background-color: #ffe5e5;
+}
+/*Extra: pinta de azul un ingrediente de cada tres (3.º y 6.º*/
+.pasos li:nth-child(3n) {
+    color: blue;
+}
+
+/*Haz que todos los li del menú que no tengan la clase activo tengan opacity: .5. */
+.menu li:not(.activo) { 
+    opacity: .5; 
+}
+
+/*Pon un borde inferior 1px solid #ccc a todos los li de los ingredientes excepto el último*/
+.ingredientes li:not(:last-child) { 
+    border-bottom: 1px solid #ccc; 
+}
+
+/*Haz que el elemento del menú que no es activo recupere opacity: 1 al pasar el ratón por encima (:hover + :not()). */
+.menu a:not(:active) { 
+    opacity: 1; 
+}
+
+/*Haz que, al pasar el ratón por un ingrediente, este se ponga con fondo amarillo solo si no es el primero.*/
+.ingredientes li:not(:first-child):hover { 
+    background-color: yellow;
+}

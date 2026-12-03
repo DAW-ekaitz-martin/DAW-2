@@ -1,0 +1,49 @@
+SI-UD03-PR03 V0.1
+Nombre:
+Grupo:
+Fecha:
+Ruta PR03:
+
+E1 — Exploración
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E2 — Nombres y profundidad
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E3 — Tiempos y comparaciones
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E4 — Tamaños y tipos
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E5 — Permisos, propietarios e i-nodos
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E6 — Lógica y diagnóstico
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+
+E7 — Reto integrador
+Comandos:
+Resultados (fragmentos):
+Predicción / explicación propia:
+
+Autocomprobación (pegar salida):
+Ayudas utilizadas / dificultades:

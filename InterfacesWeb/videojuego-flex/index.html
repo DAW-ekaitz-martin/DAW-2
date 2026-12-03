@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Level Up con Flexbox</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #111;
+            color: #0f0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin: 24px 0 8px;
+        }
+
+        .pantalla {
+            height: 200px;
+            background: #1b1b3a;
+            border: 4px solid #00ffcc;
+            border-radius: 10px;
+        }
+
+        .pantalla span {
+            font-size: 38px;
+            background: #2e2e5e;
+            border-radius: 10px;
+            padding: 6px 10px;
+        }
+
+        /* ESCRIBE TU CSS AQUÍ ABAJO */
+
+        #nivel1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #nivel2 {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        #nivel3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        #nivel4 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #nivel4 :first-child {
+            align-self: flex-start;
+        }
+        #nivel4 :last-child {
+            align-self: flex-end;
+        }
+
+        #nivel5 {
+            display: flex;
+            justify-content: space-evenly;
+            align-items:center;
+        }
+
+        #nivel5 .cruceta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #nivel5 .botones {
+            display: flex;
+            gap: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Nivel 1: Pantalla de título</h2>
+    <div class="pantalla" id="nivel1"><span>👾</span><span>🎮</span><span>🕹️</span></div>
+
+    <h2>Nivel 2: Inventario</h2>
+    <div class="pantalla" id="nivel2"><span>⚔️</span><span>🛡️</span><span>🧪</span></div>
+
+    <h2>Nivel 3: El HUD</h2>
+    <div class="pantalla" id="nivel3"><span>❤️</span><span>⭐</span><span>🏆</span></div>
+
+    <h2>Nivel 4: Partida de Ping Pong</h2>
+    <div class="pantalla" id="nivel4"><span>🏓</span><span>⚽</span><span>🏓</span></div>
+
+    <h2>Nivel 5 (jefe final): El mando</h2>
+    <div class="pantalla" id="nivel5">
+        <div class="cruceta"><span>⬆️</span><span>⬇️</span></div>
+        <span>⏺️</span>
+        <div class="botones"><span>🔴</span><span>🟢</span><span>🔵</span></div>
+    </div>
+
+</body>
+
+</html>
