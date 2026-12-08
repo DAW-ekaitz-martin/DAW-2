@@ -1,0 +1,428 @@
+{
+  "name": "RAG Amazon – Ekaitz Martin – Indexación",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Indexar documento - Ekaitz Martin",
+        "formDescription": "Sube un documento de resultados de Amazon para indexarlo en Pinecone",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Documento",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf, .html, .htm",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Trimestre",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "T1 2026"
+                  },
+                  {
+                    "option": "T2 2026"
+                  },
+                  {
+                    "option": "T3 2026"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tipo",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Earnings Release"
+                  },
+                  {
+                    "option": "10-Q"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c84c3677-8377-41ac-8c1e-a5e9f7716914",
+      "name": "On form submission",
+      "webhookId": "b24c5b97-5f39-4e88-ae2a-e85c802cbe45"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "Documento",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        64
+      ],
+      "id": "c23d4508-9205-458f-b0c8-4106bb621941",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $binary.Documento.fileExtension }}",
+                    "rightValue": "htm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "fa54a9ff-4312-4b0c-9fc4-b608e8c5839f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HTML"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7c306a09-5568-4532-9d7b-1c17e2960d84",
+                    "leftValue": "={{ $binary.Documento.fileExtension }}",
+                    "rightValue": "pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ddcedac6-58a6-444e-b1e4-11539cf580de",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "Documento",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        -112
+      ],
+      "id": "8a0b995a-e8fc-44b0-9520-f15b82df3416",
+      "name": "Leer HTML"
+    },
+    {
+      "parameters": {
+        "html": "={{ $json.data }}",
+        "destinationKey": "texto",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        672,
+        -112
+      ],
+      "id": "12711fef-12a6-4c77-a3ee-1ea053a28164",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let t = $json.texto;\n\n// 1. Recortar: quedarnos solo con el comunicado\nconst inicio = t.search(/##\\s*Amazon\\.com Announces/);\nif (inicio !== -1) t = t.slice(inicio);\nconst fin = t.search(/Amazon Investor Relations|Source: Amazon\\.com/);\nif (fin !== -1) t = t.slice(0, fin);\n\n// 2. Quitar restos de la web y los escapes de Markdown (\"2025\\.\" -> \"2025.\")\nt = t.replace(/Download PDF Format \\(opens in new window\\)/g, '');\nt = t.replace(/\\\\([.\\-()\\[\\]#*_+!])/g, '$1');\n\n// 3. Compactar tablas: quitar celdas vacías, los \"$\" sueltos y las líneas \"---\"\nt = t.split('\\n').map(linea => {\n  if (!linea.trim().startsWith('|')) return linea;\n  const celdas = [];\n  for (let c of linea.split('|')) {\n    c = c.replace(/\\*\\*/g, '').trim();\n    if (c === '' || c === '$' || /^:?-+:?$/.test(c)) continue;\n    // \"%\" y \")\" a veces van en celda aparte: los pegamos al número anterior\nif (/^[)%]+$/.test(c) && celdas.length) {\n      celdas[celdas.length - 1] += c;\n      continue;\n    }\n    celdas.push(c);\n  }\n  return celdas.length ? '| ' + celdas.join(' | ') + ' |' : '';\n}).join('\\n');\n\n// 4. Quitar líneas vacías sobrantes\nt = t.replace(/\\n{3,}/g, '\\n\\n').trim();\n\nreturn { json: { texto: t } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -112
+      ],
+      "id": "1064c9b4-bc9d-4fa4-ab1d-2cb8a77b9fff",
+      "name": "Limpiar HTML"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "rag-amazon-ekaitz",
+          "mode": "list",
+          "cachedResultName": "rag-amazon-ekaitz"
+        },
+        "options": {
+          "pineconeNamespace": "chunk-300"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "7d4e4f19-371e-438d-96c5-c978e9a8ba33",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "5kb3dBebfPVux7r2",
+          "name": "RAG-amazon-Ekaitz"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        224
+      ],
+      "id": "8ddb8271-d9f7-4779-93be-6c4a09e2f81b",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "Oas5jf8oNHkxoX6D",
+          "name": "RAG-Amazon-Ekaitz"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "trimestre",
+                "value": "={{ $json.trimestre }}"
+              },
+              {
+                "name": "tipo",
+                "value": "={{ $json.tipo }}"
+              },
+              {
+                "name": "fuente",
+                "value": "={{ $json.fuente }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        144
+      ],
+      "id": "04f3c211-3125-4daf-b26a-06021a3d4376",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkSize": 2000,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        336
+      ],
+      "id": "4bbf8456-4764-415f-a1ef-5b7c4a03775e",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "jsCode": "const TAM = 300;    // tamaño de fragmento en caracteres (lo cambiarás en el 5.2)\nconst SOLAPE = 50;  // solapamiento en caracteres\n\n// Datos del formulario\nconst form = $('On form submission').first();\nconst trimestre = form.json.Trimestre;              // p. ej. \"T3 2026\"\nconst tipo = form.json.Tipo;                        // \"Earnings Release\" o \"10-Q\"\nconst fuente = form.binary.Documento.fileName;\n\n// Cabecera con el periodo escrito de las formas en que aparece en los documentos\nconst n = trimestre.charAt(1);                      // \"1\", \"2\" o \"3\"\nconst fin = { '1': 'March 31', '2': 'June 30', '3': 'September 30' }[n];\nconst cabecera = `[Amazon ${tipo} | ${trimestre} = Q${n} 2026 = three months ended ${fin}, 2026]\\n`;\n\n// Texto de entrada (rama HTML -> \"texto\", rama PDF -> \"text\")\nconst texto = $input.first().json.texto ?? $input.first().json.text;\n\n// Trocear por líneas para no partir filas de tabla ni frases a la mitad\nconst trozos = [];\nlet actual = '';\nfor (let linea of texto.split('\\n')) {\n  // Si una línea sola es más larga que TAM, se parte a la fuerza\n  while (linea.length > TAM) {\n    if (actual) { trozos.push(actual); actual = ''; }\n    trozos.push(linea.slice(0, TAM));\n    linea = linea.slice(TAM - SOLAPE);\n  }\n  if (actual && (actual + '\\n' + linea).length > TAM) {\n    trozos.push(actual);\n    actual = actual.slice(-SOLAPE);   // el final del trozo anterior inicia el siguiente\n  }\n  actual = actual ? actual + '\\n' + linea : linea;\n}\nif (actual.trim()) trozos.push(actual);\n\n// Un elemento por fragmento, con la cabecera delante y los metadatos aparte\nreturn trozos.map(t => ({\n  json: { texto: cabecera + t, trimestre, tipo, fuente },\n  pairedItem: { item: 0 }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        16
+      ],
+      "id": "ac6716e0-c68c-4191-b270-78fed31a17b4",
+      "name": "Trocear y etiquetar"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Leer HTML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer HTML": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Limpiar HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar HTML": {
+      "main": [
+        [
+          {
+            "node": "Trocear y etiquetar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Trocear y etiquetar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trocear y etiquetar": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "86fa172e-ab30-454a-9a80-3a5dfb49b742",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c555240d3bc4d563c5513cf7456183518e21b64d5249888e5a1e1e6a28bb011f"
+  },
+  "id": "PdWp42mkoF6d2qXM",
+  "tags": []
+}

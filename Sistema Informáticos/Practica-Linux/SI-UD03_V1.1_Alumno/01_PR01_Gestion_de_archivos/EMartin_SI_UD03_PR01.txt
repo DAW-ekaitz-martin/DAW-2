@@ -1,18 +1,98 @@
 SI-UD03-PR01 | Gestión de archivos y directorios
 Nombre y apellidos: Ekaitz Martin Cubillo
 Grupo: 2º DAW
-Fecha: 03/12/2026
-Ruta PR01: /root/SI-UD03-PR01.a5wVcX
+Fecha: 08/12/2026
+Ruta PR01: /root/SI-UD03-PR01.YjVn20
 E1 | Rutas: comandos, salida pwd y funciones de /etc y /dev.
 
-root@ubuntu:~/SI-UD03-PR01.a5wVcX$ cd entrada/sub
-root@ubuntu:~/SI-UD03-PR01.a5wVcX/entrada/sub$ cd ../..
-root@ubuntu:~/SI-UD03-PR01.a5wVcX$ cd /etc
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ cd entrada/sub
+root@ubuntu:~/SI-UD03-PR01.YjVn20/entrada/sub$ cd ../..
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ cd /etc
 root@ubuntu:/etc$ pwd
 /etc
 root@ubuntu:/etc$ cd "$PR01"
-root@ubuntu:~/SI-UD03-PR01.a5wVcX$
+root@ubuntu:~/SI-UD03-PR01.YjVn20$
+
+
+Funciones de /etc y dev:
+-En /etc se guardan los archivos de configuracion globales del sistema que afectan a todos los usuarios 
+
+-En /dev están todos los dispositivos de almacenamiento representados por archivos además de los componentes del sistema.
+
+
 E2 | Listados: comandos utilizados, salida de dos listados y explicación de ocultos, tamaño y fechas.
+
+-Formato largo:
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l entrada
+total 20
+-rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+-rw------- 1 root root   22 Jan  1  2024  manual.txt
+-rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+drwx------ 2 root root 4096 Dec  8 17:02  sub
+
+-Incluyendo archivos ocultos:
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -a entrada
+total 32
+drwx------ 3 root root 4096 Dec  8 17:02  .
+drwx------ 6 root root 4096 Dec  8 17:02  ..
+-rw------- 1 root root   22 Dec  8 17:02  .config
+-rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+-rw------- 1 root root   22 Jan  1  2024  manual.txt
+-rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+drwx------ 2 root root 4096 Dec  8 17:02  sub
+
+-Ordenar por fecha e invertida
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -t -r entrada
+total 20
+-rw------- 1 root root   22 Jan  1  2024  manual.txt
+-rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+drwx------ 2 root root 4096 Dec  8 17:02  sub
+-rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+
+-Ordenar por tamaño y unidades legibles:
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -S -h entrada
+total 20K
+drwx------ 2 root root 4.0K Dec  8 17:02  sub
+-rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+-rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+-rw------- 1 root root   22 Jan  1  2024  manual.txt
+-rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+
+-Bloques ocupados:
+root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l --size entrada
+total 20
+4 -rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+4 -rw------- 1 root root   22 Jan  1  2024  manual.txt
+4 -rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+4 -rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+4 drwx------ 2 root root 4096 Dec  8 17:02  sub
+
+-Listar recursivamente:
+ root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -R entrada
+entrada:
+total 20
+-rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
+-rw------- 1 root root   22 Jan  1  2024  manual.txt
+-rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
+drwx------ 2 root root 4096 Dec  8 17:02  sub
+
+entrada/sub:
+total 4
+-rw------- 1 root root 6 Dec  8 17:02 anexo.txt
+
+-La opción de listar por colores está activada de manera automática, pero el comando es el siguiente: ls -l --color entrada
+
+***Explicación de ocultos, tamaño y fechas:
+-El archivo oculto es .config.
+
+-La razón por la cual el número de bytes y de bloques no tiene porqué coincidir es porque el disco no guarda los archivos byte a byte, sino que a cada archivo le asigna bloques enteros(como se puede ver la primera columna del comando ls -l --size), normalmente son 4KB y un bloque no se puede compartir con otro archivo. Por otro lado, los bytes son simplemente para medir el tamaño del disco. Siguiendo con el ejemplo anterior, si nos fijamos en el output del mismo comando, el archivo ProyectoB.txt tiene 37 bytes y ocupa 4 KB, son cosas distintas.
+
+-Estructura de una línea: En la línea => -rw-r--r-- 1 root root 37 Jan  3  2024 proyectoB.txt
+El orden de información de izquierda a derecha es: TIpo de archivo y permisos, numero de enlaces duros, usuarios propietario, grupo propietario, tamaño en bytes, fecha de la última modificación, nombre
 
 E3 | Enlaces: predicción ANTES de borrar; ls -li antes/después; salida de cat; conclusión.
 
