@@ -1,0 +1,86 @@
+* {
+    box-sizing: border-box;
+}
+
+.pagina {
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.pagina > * {
+    padding: 20px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.cabecera {
+    width: 100%;
+    background: #264653;
+}
+
+.menu {
+    background: #2a9d8f;
+    width: 200px;
+}
+
+.principal {
+    background: #e76f51;
+    flex: 1;
+}
+
+.lateral {
+    background: #f4a261;
+    width: 200px;
+}
+
+.pie {
+    width: 100%;
+    background: #6d6875;
+}
+
+@media (max-width: 768px){
+    .pagina {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cabecera {
+        width: 100%;
+        order: 1;
+    }
+    .menu {
+        width: 100%;
+        order: 3;
+    }
+    .principal {
+        width: 100%;
+        order: 2;
+    }
+    .lateral {
+        width: 100%;
+        order: 4;
+    }
+    .pie {
+        width: 100%;
+        order: 5;
+    }
+
+}
+
+/*
+1. Layout de escritorio (pantallas de 768px o más):
+        La cabecera y el pie ocupan todo el ancho.
+        En el medio, en una sola fila: menú (200px fijo) | contenido (ocupa el espacio sobrante) | lateral (200px fijo).
+
+2. Layout móvil (menos de 768px): todo en columna, y el orden visual debe ser:
+        Cabecera
+        Contenido principal
+        Menú
+        Barra lateral
+        Pie
+
+
+*/

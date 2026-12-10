@@ -15,14 +15,14 @@ root@ubuntu:~/SI-UD03-PR01.YjVn20$
 
 
 Funciones de /etc y dev:
--En /etc se guardan los archivos de configuracion globales del sistema que afectan a todos los usuarios 
+-En /etc se guardan los archivos de configuración globales del sistema que afectan a todos los usuarios 
 
 -En /dev están todos los dispositivos de almacenamiento representados por archivos además de los componentes del sistema.
 
 
 E2 | Listados: comandos utilizados, salida de dos listados y explicación de ocultos, tamaño y fechas.
 
--Formato largo:
+-Formato largo: El -l sirve para mostrar los archivos en formato largo
 root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l entrada
 total 20
 -rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
@@ -31,7 +31,7 @@ total 20
 -rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
 drwx------ 2 root root 4096 Dec  8 17:02  sub
 
--Incluyendo archivos ocultos:
+-Incluyendo archivos ocultos: El -a sirve para mostrar los archivos ocultos
 root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -a entrada
 total 32
 drwx------ 3 root root 4096 Dec  8 17:02  .
@@ -43,7 +43,7 @@ drwx------ 6 root root 4096 Dec  8 17:02  ..
 -rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
 drwx------ 2 root root 4096 Dec  8 17:02  sub
 
--Ordenar por fecha e invertida
+-Ordenar por fecha e invertida : El -t sirve para ordenar por fecha de modificación y el -r(minúscula) sirve para invertir el orden de salida.
 root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -t -r entrada
 total 20
 -rw------- 1 root root   22 Jan  1  2024  manual.txt
@@ -52,7 +52,7 @@ total 20
 drwx------ 2 root root 4096 Dec  8 17:02  sub
 -rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
 
--Ordenar por tamaño y unidades legibles:
+-Ordenar por tamaño y unidades legibles: El -S lista los archivos ordenados por tamaño y el -h sirve para mostrar el tamaño de cada fichero en K, M, G...
 root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -S -h entrada
 total 20K
 drwx------ 2 root root 4.0K Dec  8 17:02  sub
@@ -61,7 +61,7 @@ drwx------ 2 root root 4.0K Dec  8 17:02  sub
 -rw------- 1 root root   22 Jan  1  2024  manual.txt
 -rw------- 1 root root   11 Jan  2  2024  proyectoA.txt
 
--Bloques ocupados:
+-Bloques ocupados: El --size muestra el tamaño de cada fichero en bloques
 root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l --size entrada
 total 20
 4 -rw------- 1 root root   22 Dec  8 17:02 'Inventario TI.txt'
@@ -70,7 +70,7 @@ total 20
 4 -rw------- 1 root root   37 Jan  3  2024  proyectoB.txt
 4 drwx------ 2 root root 4096 Dec  8 17:02  sub
 
--Listar recursivamente:
+-Listar recursivamente: Uso el -R para listar recursivamente el contenido de cada directorio
  root@ubuntu:~/SI-UD03-PR01.YjVn20$ ls -l -R entrada
 entrada:
 total 20
@@ -96,10 +96,265 @@ El orden de información de izquierda a derecha es: TIpo de archivo y permisos, 
 
 E3 | Enlaces: predicción ANTES de borrar; ls -li antes/después; salida de cat; conclusión.
 
+Crear los dos enlaces: El duro se crea mediante 'ln fichero fichero_enlace' y el simbólico se crea mediante 'ln -s fichero fichero_enlace'.
+
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls
+entrada  incidencias  laboratorio  temporal
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ cd laboratorio
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ls -l
+total 16
+drwx------ 2 root root 4096 Dec 10 09:51 antiguo
+-rw------- 1 root root   21 Dec 10 09:51 original.txt
+drwx------ 2 root root 4096 Dec 10 09:51 reciente
+drwx------ 2 root root 4096 Dec 10 09:51 vacio
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ln original.txt duro.txt
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ls -l
+total 20
+drwx------ 2 root root 4096 Dec 10 09:51 antiguo
+-rw------- 2 root root   21 Dec 10 09:51 duro.txt
+-rw------- 2 root root   21 Dec 10 09:51 original.txt
+drwx------ 2 root root 4096 Dec 10 09:51 reciente
+drwx------ 2 root root 4096 Dec 10 09:51 vacio
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ln -s original.txt simbolico.txt
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ls -l
+total 20
+drwx------ 2 root root 4096 Dec 10 09:51 antiguo
+-rw------- 2 root root   21 Dec 10 09:51 duro.txt
+-rw------- 2 root root   21 Dec 10 09:51 original.txt
+drwx------ 2 root root 4096 Dec 10 09:51 reciente
+lrwxrwxrwx 1 root root   12 Dec 10 09:53 simbolico.txt -> original.txt
+drwx------ 2 root root 4096 Dec 10 09:51 vacio
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$
+
+Mi predicción antes de borrar los dos enlaces es que por el nombre de cada uno, los enlaces simbólicos se podrán borrar pero los duros constará más o habrá que borrar el fichero de referencia directamente.
+
+Código después de borrar original.txt:
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ rm original.txt
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ ls -l
+total 16
+drwx------ 2 root root 4096 Dec 10 09:51 antiguo
+-rw------- 1 root root   21 Dec 10 09:51 duro.txt
+drwx------ 2 root root 4096 Dec 10 09:51 reciente
+lrwxrwxrwx 1 root root   12 Dec 10 09:53 simbolico.txt -> original.txt
+drwx------ 2 root root 4096 Dec 10 09:51 vacio
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ cat duro.txt
+Contenido compartido
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ cat simbolico.txt
+cat: simbolico.txt: No such file or directory
+root@ubuntu:~/SI-UD03-PR01.9kZuBE/laboratorio$ cd ..
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$
+
+Lo que ocurrió fue que en los enlaces duros el contenido en el archivo de enlace(duro.txt) ha conservado el contenido de original.txt. En cambio, el enlace simbólico(simbólico.txt) no h conservado el contenido al borrar original.txt.
+
 E4 | Organización: comandos, listado recursivo empresa; explica copia vs movimiento; predicción y resultados de mv -u.
+
+Crear directorios con mkdir:
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ mkdir empresa documentacion proyectos backup
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l
+total 32
+drwx------ 2 root root 4096 Dec 10 10:03 backup
+drwx------ 2 root root 4096 Dec 10 10:03 documentacion
+drwx------ 2 root root 4096 Dec 10 10:03 empresa
+drwx------ 3 root root 4096 Dec 10 09:51 entrada
+drwx------ 3 root root 4096 Dec 10 09:51 incidencias
+drwx------ 5 root root 4096 Dec 10 09:58 laboratorio
+drwx------ 2 root root 4096 Dec 10 10:03 proyectos
+drwx------ 3 root root 4096 Dec 10 09:51 temporal
+
+Para realizar las acciones de copiar y mover manual.txt en documentación he usado el comando cp fichero_a_copiar destino:
+
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ cp entrada/manual.txt documentacion/
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l documentacion
+total 4
+-rw------- 1 root root 22 Dec 10 10:04 manual.txt
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ mv entrada/"Inventario TI.txt" documentacion/
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l documentacion/
+total 8
+-rw------- 1 root root 22 Dec 10 09:51 'Inventario TI.txt'
+-rw------- 1 root root 22 Dec 10 10:04  manual.txt
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l entrada       
+total 16
+-rw------- 1 root root   22 Jan  1  2024 manual.txt
+-rw------- 1 root root   11 Jan  2  2024 proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024 proyectoB.txt
+drwx------ 2 root root 4096 Dec 10 09:51 sub
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ cp entrada/proyectoA.txt entrada/proyectoB.txt proyectos
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l proyectos/
+total 8
+-rw------- 1 root root 11 Dec 10 10:13 proyectoA.txt
+-rw------- 1 root root 37 Dec 10 10:13 proyectoB.txt
+
+La flag -r sirve `para copiar de forma recursiva, por eso lo uso ahora.
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ cp -r entrada/sub backup/
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$ ls -l backup
+total 4
+drwx------ 2 root root 4096 Dec 10 10:16 sub
+root@ubuntu:~/SI-UD03-PR01.9kZuBE$
+
+Para listar todo el arbol de forma recursiva:
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -lR
+.:
+total 32
+drwx------ 3 root root 4096 Dec 10 11:56 backup
+drwx------ 2 root root 4096 Dec 10 11:55 documentacion
+drwx------ 2 root root 4096 Dec 10 11:54 empresa
+drwx------ 3 root root 4096 Dec 10 11:55 entrada
+drwx------ 3 root root 4096 Dec 10 11:53 incidencias
+drwx------ 5 root root 4096 Dec 10 11:54 laboratorio
+drwx------ 2 root root 4096 Dec 10 11:56 proyectos
+drwx------ 3 root root 4096 Dec 10 11:53 temporal
+
+./backup:
+total 4
+drwx------ 2 root root 4096 Dec 10 11:56 sub
+
+./backup/sub:
+total 4
+-rw------- 1 root root 6 Dec 10 11:56 anexo.txt
+
+./documentacion:
+total 8
+-rw------- 1 root root 22 Dec 10 11:53 'Inventario TI.txt'
+-rw------- 1 root root 22 Dec 10 11:54  manual.txt
+
+./empresa:
+total 0
+
+./entrada:
+total 16
+-rw------- 1 root root   22 Jan  1  2024 manual.txt
+-rw------- 1 root root   11 Jan  2  2024 proyectoA.txt
+-rw------- 1 root root   37 Jan  3  2024 proyectoB.txt
+drwx------ 2 root root 4096 Dec 10 11:53 sub
+
+./entrada/sub:
+total 4
+-rw------- 1 root root 6 Dec 10 11:53 anexo.txt
+
+./incidencias:
+total 4
+lrwxrwxrwx 1 root root   10 Dec 10 11:53 acceso -> estado.txt
+drwx------ 2 root root 4096 Dec 10 11:53 real
+
+./incidencias/real:
+total 4
+-rw------- 1 root root 16 Dec 10 11:53 estado.txt
+
+./laboratorio:
+total 16
+drwx------ 2 root root 4096 Dec 10 11:53 antiguo
+-rw------- 1 root root   21 Dec 10 11:53 duro.txt
+drwx------ 2 root root 4096 Dec 10 11:53 reciente
+lrwxrwxrwx 1 root root   12 Dec 10 11:53 simbolico.txt -> original.txt
+drwx------ 2 root root 4096 Dec 10 11:53 vacio
+
+./laboratorio/antiguo:
+total 4
+-rw------- 1 root root 16 Jan  1  2024 version.txt
+
+./laboratorio/reciente:
+total 4
+-rw------- 1 root root 17 Jan  2  2024 version.txt
+
+./laboratorio/vacio:
+total 0
+
+./proyectos:
+total 8
+-rw------- 1 root root 11 Dec 10 11:56 proyectoA.txt
+-rw------- 1 root root 37 Dec 10 11:56 proyectoB.txt
+
+./temporal:
+total 12
+-rw------- 1 root root    0 Dec 10 11:53 conservar.txt
+-rw------- 1 root root   11 Dec 10 11:53 doc1.tmp
+-rw------- 1 root root   11 Dec 10 11:53 doc2.tmp
+drwx------ 2 root root 4096 Dec 10 11:53 obsoleto
+-rw------- 1 root root    0 Dec 10 11:53 script1
+-rw------- 1 root root    0 Dec 10 11:53 script10
+-rw------- 1 root root    0 Dec 10 11:53 script2
+
+./temporal/obsoleto:
+total 0
+-rw------- 1 root root 0 Dec 10 11:53 resto.tmp
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ 
+
+-La principal diferencia entre mover y copiar es que cuando mueves un archivo pasa de estar en el origin al destino, en cambio cuando lo copias creas otro archivo igual en el destino pero sin perder el archivo de origen.
+
+
+-Investigación de mv -u:
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/antiguo/
+total 4
+-rw------- 1 root root 16 Jan  1  2024 version.txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/reciente/
+total 4
+-rw------- 1 root root 17 Jan  2  2024 version.txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ mv -u laboratorio/antiguo/version.txt laboratorio/reciente
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/antiguo/
+total 4
+-rw------- 1 root root 16 Jan  1  2024 version.txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/reciente/
+total 4
+-rw------- 1 root root 17 Jan  2  2024 version.txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ mv -u laboratorio/reciente/version.txt laboratorio/antiguo/version.
+txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/antiguo/
+total 4
+-rw------- 1 root root 17 Jan  2  2024 version.txt
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l laboratorio/reciente/
+total 0
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$
+
+-La flag -u sirve para mover archivos o directorios con el mismo nombre entre origen y destino si estos son más actuales en el origen. En la primera prueba, al intentar mover version.txt desde la carpeta antiguo a reciente, como el archivo NO es más actual en el origen, el archivo no se movió. En cambio, en la segunda prueba, al intentar hacerlo desde reciente a antiguo, sí funciona, ya que en el origen el archivo es más reciente.
 
 E5 | Limpieza: patrón previo, comandos, listado temporal final; explica * y ?.
 
+Para realizar la limpieza con confirmación he usado la flag -i:
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l temporal/
+total 12
+-rw------- 1 root root    0 Dec 10 11:53 conservar.txt
+-rw------- 1 root root   11 Dec 10 11:53 doc1.tmp
+-rw------- 1 root root   11 Dec 10 11:53 doc2.tmp
+drwx------ 2 root root 4096 Dec 10 11:53 obsoleto
+-rw------- 1 root root    0 Dec 10 11:53 script1
+-rw------- 1 root root    0 Dec 10 11:53 script10
+-rw------- 1 root root    0 Dec 10 11:53 script2
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ rm -i temporal/doc1.tmp temporal/doc2.tmp 
+rm: remove regular file 'temporal/doc1.tmp'? y
+rm: remove regular file 'temporal/doc2.tmp'? y
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l temporal/
+total 4
+-rw------- 1 root root    0 Dec 10 11:53 conservar.txt
+drwx------ 2 root root 4096 Dec 10 11:53 obsoleto
+-rw------- 1 root root    0 Dec 10 11:53 script1
+-rw------- 1 root root    0 Dec 10 11:53 script10
+-rw------- 1 root root    0 Dec 10 11:53 script2
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$
+
+-Para eliminar los archivos con un único patrón de un carácter se utiliza '?'. De esta manera:
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l temporal/
+total 4
+-rw------- 1 root root    0 Dec 10 11:53 conservar.txt
+drwx------ 2 root root 4096 Dec 10 11:53 obsoleto
+-rw------- 1 root root    0 Dec 10 11:53 script1
+-rw------- 1 root root    0 Dec 10 11:53 script10
+-rw------- 1 root root    0 Dec 10 11:53 script2
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ rm temporal/script?
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l temporal/       
+total 4
+-rw------- 1 root root    0 Dec 10 11:53 conservar.txt
+drwx------ 2 root root 4096 Dec 10 11:53 obsoleto
+-rw------- 1 root root    0 Dec 10 11:53 script10
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$
+
+-Para eliminar un directorio con contenido se usa rm -r, pero en cambio para eliminar un directorio vacío se usa rmdir nombre_de_directorio:
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ls -l temporal/obsoleto
+total 0
+-rw------- 1 root root 0 Dec 10 11:53 resto.tmp
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ rm -r temporal/obsoleto
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ ls -l temporal/obsoleto
+ls: cannot access 'temporal/obsoleto': No such file or directory
+root@ubuntu:~/SI-UD03-PR01.Ud53rp$ 
 E6 | Incidencia: diagnóstico, comandos, salida de cat después; explica ruta relativa del enlace.
 
 E7 | Reto: comandos, ls -lR empresa/entrega y cat empresa/entrega/estado; explicación de por qué no duplicaste estado.
